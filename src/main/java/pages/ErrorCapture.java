@@ -1,4 +1,4 @@
-package com.seleniumframework.IdentifyCOURSES;
+package pages;
 
 import java.io.File;
 import java.io.IOException;
@@ -8,6 +8,7 @@ import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.support.ui.Select;
 import com.aventstack.extentreports.Status;
+import utilities.Read;
 //import com.seleniumframework.*;
 
 public class ErrorCapture extends BaseClass{
