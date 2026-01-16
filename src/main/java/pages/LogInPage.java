@@ -1,29 +1,39 @@
 package pages;
 
-import org.openqa.selenium.By;
+import Basepages.BasePage;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-public class LogInPage extends BaseClass{
+public class LogInPage extends BasePage {
 
-        By LoginButton = By.linkText("Log In");
-        By emailField = By.xpath("//input[@name='email']");
-        By continueAfterEmail = By.xpath("//button[@class='css-hsv6bp']");
-        By passwordField = By.xpath("//input[@name='password']");
-        By SubmitAfterPassword = By.xpath("//button[@data-e2e='login-form-submit-button']");
+        @FindBy(linkText = "Log In") private WebElement LoginButton;
+        @FindBy(xpath = "//input[@name='email']") private WebElement emailField;
+        @FindBy(xpath = "//button[@class='css-hsv6bp']") private WebElement continueAfterEmail;
+        @FindBy(xpath = "//input[@name='password']") private WebElement passwordField;
+        @FindBy(xpath = "//button[@data-e2e='login-form-submit-button']") private WebElement SubmitAfterPassword;
 
-        public void clickLoginButton(){
-            driver.findElement(LoginButton).click();
+        public LogInPage(WebDriver driver){
+            super(driver);
+        }
+
+    @Override
+    public boolean isAt() {
+        return false;
+    }
+
+    public void clickLoginButton(){
+            this.LoginButton.click();
         }
 
         public void enterEmailId(){
-            driver.findElement(emailField).sendKeys("sdahiwale12@gmail.com");
-            driver.findElement(continueAfterEmail).click();
+            this.emailField.sendKeys("sdahiwale12@gmail.com");
+            this.continueAfterEmail.click();
         }
 
         public void enterPassword(){
-            driver.findElement(passwordField).sendKeys("Start123+");
-            driver.findElement(SubmitAfterPassword).click();
+            this.passwordField.sendKeys("Start123+");
+            this.SubmitAfterPassword.click();
         }
 
 }

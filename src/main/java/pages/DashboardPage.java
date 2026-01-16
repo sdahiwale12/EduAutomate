@@ -1,17 +1,28 @@
 package pages;
 
-import org.openqa.selenium.By;
+import Basepages.BasePage;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
 
-public class DashboardPage extends BaseClass{
+public class DashboardPage extends BasePage {
 
-    By personalisedMsg = By.xpath("//div[@data-testid='personalized-welcome-message']/h1/span");
-    By userAvatar = By.xpath("//div[@data-testid='user-avatar']");
-    By logoutBtn = By.xpath("//button[@data-track-component='logout_btn']");
+    @FindBy(xpath = "//div[@data-testid='personalized-welcome-message']/h1/span") private WebElement personalisedMsg;
+    @FindBy(xpath = "//div[@data-testid='user-avatar']") private WebElement userAvatar;
+    @FindBy(xpath = "//button[@data-track-component='logout_btn']") private WebElement logoutBtn;
+
+    public DashboardPage(WebDriver driver){
+        super(driver);
+    }
+
+    @Override
+    public boolean isAt() {
+        return false;
+    }
 
     public String verifyUserName(){
-        WebElement personalMsg = driver.findElement(personalisedMsg);
-        String username = personalMsg.getText();                        //"Welcome, Sahil!"
+
+        String username = this.personalisedMsg.getText();                        //"Welcome, Sahil!"
         String[] words = username.split(",");                     //["Welcome", " Sahil!"]
         String nameWithPunct = words[1].trim();                         //"Sahil!"
         String name = nameWithPunct.replace("!","");   //"Sahil
@@ -19,8 +30,8 @@ public class DashboardPage extends BaseClass{
     }
 
     public void logout(){
-        driver.findElement(userAvatar).click();
-        driver.findElement(logoutBtn).click();
+        this.userAvatar.click();
+        this.logoutBtn.click();
     }
 
 }

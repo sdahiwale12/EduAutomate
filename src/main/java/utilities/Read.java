@@ -1,4 +1,4 @@
-package com.seleniumframework.IdentifyCOURSES;
+package utilities;
 
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;

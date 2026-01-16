@@ -1,21 +1,27 @@
+package tests;
+
+import Basetest.BaseTest;
 import com.aventstack.extentreports.ExtentTest;
 import org.testng.Assert;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
-import pages.BaseClass;
 import pages.DashboardPage;
 import pages.LogInPage;
 
 import java.io.IOException;
 
-public class LoginTest extends BaseClass {
+import static Basetest.BaseTest.report;
 
-        private LogInPage loginpage = new LogInPage();
-        private DashboardPage dashboard = new DashboardPage();
+public class LoginTest extends BaseTest {
+
+        private LogInPage loginpage;
+        private DashboardPage dashboard;
 
         @BeforeClass
         public void setup(){
             driverSetup();
+            loginpage = new LogInPage(driver);
+            dashboard = new DashboardPage(driver);
         }
 
         @Test
@@ -38,4 +44,6 @@ public class LoginTest extends BaseClass {
             test.pass("Logged out successfully");
             closeBrowser();
         }
+
+
 }
